@@ -1,0 +1,85 @@
+---
+// Shared sticky header. Appears on every page.
+// - `solid`: sub-pages render with a solid background always; the homepage
+//   starts transparent and gains `.scrolled` on scroll (tiny script below).
+// - `active`: highlights the current section's nav link.
+interface Props {
+  solid?: boolean;
+  active?: 'books' | 'about' | 'moments' | 'events' | 'newsletter';
+}
+const { solid = false, active } = Astro.props;
+
+const links = [
+  { href: '/#book', label: 'Books', key: 'books' },
+  { href: '/#about', label: 'About', key: 'about' },
+  { href: '/moments', label: 'Moments', key: 'moments' },
+  { href: '/events', label: 'Events', key: 'events' },
+] as const;
+---
+
+<header class:list={['nav', { solid }]} id="nav">
+  <div class="nav-in">
+    <a href="/" class="wordmark">Claudette Sabbag<span>Author</span></a>
+
+    <button
+      class="nav-toggle"
+      id="nav-toggle"
+      type="button"
+      aria-label="Open menu"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
+
+    <nav class="links">
+      {links.map((l) => (
+        <a href={l.href} class:list={['navonly', { active: active === l.key }]}>{l.label}</a>
+      ))}
+      <a href="/contact" class:list={['btn', 'ghost', 'sm', { active: active === 'newsletter' }]}>Newsletter</a>
+    </nav>
+  </div>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <nav class="m-links">
+      {links.map((l) => (
+        <a href={l.href} class:list={{ active: active === l.key }}>{l.label}</a>
+      ))}
+      <a href="/contact" class:list={{ active: active === 'newsletter' }}>Newsletter</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const nav = document.getElementById('nav');
+  const toggle = document.getElementById('nav-toggle');
+
+  // Mobile menu open/close
+  toggle?.addEventListener('click', () => {
+    const open = nav?.classList.toggle('menu-open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+
+  // Close the menu when a link is tapped or the viewport grows to desktop
+  nav?.querySelectorAll('.mobile-menu a').forEach((a) =>
+    a.addEventListener('click', () => {
+      nav.classList.remove('menu-open');
+      toggle?.setAttribute('aria-expanded', 'false');
+    })
+  );
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 880) nav?.classList.remove('menu-open');
+  });
+
+  // Translucent/blurred background once the page scrolls (homepage starts clear).
+  if (nav && !nav.classList.contains('solid')) {
+    const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+</script>

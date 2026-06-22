@@ -1,0 +1,119 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import Newsletter from '../../components/Newsletter.astro';
+
+// Split into upcoming vs past from eventDate (manual `status` can override).
+const today = new Date();
+today.setHours(0, 0, 0, 0);
+
+const all = await getCollection('events');
+const isPast = (e: (typeof all)[number]) =>
+  e.data.status ? e.data.status === 'past' : e.data.eventDate < today;
+
+const upcoming = all
+  .filter((e) => !isPast(e))
+  .sort((a, b) => a.data.eventDate.valueOf() - b.data.eventDate.valueOf());
+const past = all
+  .filter(isPast)
+  .sort((a, b) => b.data.eventDate.valueOf() - a.data.eventDate.valueOf());
+
+const monthLong = (d: Date) => d.toLocaleDateString('en-US', { month: 'long' });
+const monthYear = (d: Date) =>
+  d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+
+const title = 'Events — Claudette Sabbag';
+const description =
+  'Upcoming appearances and past event recaps with author Claudette Sabbag — book clubs, library talks, signings, and readings.';
+---
+<Layout title={title} description={description} solid active="events">
+  <!-- ============ MASTHEAD ============ -->
+  <section class="masthead">
+    <div class="wrap">
+      <p class="overline">Come Say Hello</p>
+      <h1>Events &amp; <em>appearances</em></h1>
+      <p class="intro">Book clubs, library talks, signings, and readings. If you'd like Claudette to visit your group or event, the door is always open.</p>
+    </div>
+  </section>
+
+  <!-- ============ UPCOMING ============ -->
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="overline">Next up</p>
+        <h2>Upcoming</h2>
+      </div>
+
+      {upcoming.length > 0 ? (
+        upcoming.map((e, i) => (
+          <div class="event-feature" style={i > 0 ? 'margin-top:32px;' : undefined}>
+            <div class="event-flyer">
+              <a href={`/events/${e.id}`}>
+                <Image src={e.data.flyer} alt={e.data.flyerAlt} />
+              </a>
+            </div>
+            <div class="event-detail">
+              {e.data.dateLabel ? (
+                <div class="when-lg"><span class="mon">{e.data.dateLabel}</span></div>
+              ) : (
+                <div class="when-lg">
+                  <span class="mon">{monthLong(e.data.eventDate)}</span>
+                  <span class="day">{e.data.eventDate.getDate()}</span>
+                  <span class="yr">{e.data.eventDate.getFullYear()}</span>
+                </div>
+              )}
+              <h3>{e.data.title}</h3>
+              <p class="loc">{e.data.location}{e.data.time ? ` · ${e.data.time}` : ''}</p>
+              {e.data.format && <p class="loc tag">{e.data.format}</p>}
+              <p class="event-note">{e.data.excerpt}</p>
+              <div class="ev-actions">
+                <a href={`/events/${e.id}`} class="btn">Event details</a>
+                <a href="/contact" class="btn ghost">Invite Claudette</a>
+              </div>
+            </div>
+          </div>
+        ))
+      ) : (
+        <div class="empty-state">
+          <p>No events on the calendar right now — but more are added as they're booked. Join the newsletter and you'll be the first to know.</p>
+          <a href="/contact" class="btn">Join the newsletter</a>
+        </div>
+      )}
+
+      <p style="text-align:center;color:var(--soft);font-family:var(--display);font-style:italic;font-size:17px;margin:32px auto 0;max-width:46ch;">More dates are added as they're booked — <a href="/contact" style="color:var(--accent-deep);border-bottom:1px solid var(--accent-soft);">join the newsletter</a> to hear first.</p>
+    </div>
+  </section>
+
+  <!-- ============ PAST RECAPS ============ -->
+  {past.length > 0 && (
+    <section class="ev-band">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="overline">Looking back</p>
+          <h2>Past events</h2>
+          <p class="sub">A few recent gatherings — and the conversations that came out of them.</p>
+        </div>
+
+        <div class="recap-grid">
+          {past.map((e) => (
+            <article class="recap">
+              <a class="r-img" href={`/events/${e.id}`}>
+                <Image src={e.data.flyer} alt={e.data.flyerAlt} />
+              </a>
+              <div class="r-body">
+                <p class="r-date">{monthYear(e.data.eventDate)} · {e.data.location}</p>
+                <h3>{e.data.title}</h3>
+                <p>{e.data.excerpt}</p>
+                <a href={`/events/${e.id}`} class="read-more">Read recap</a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- ============ NEWSLETTER ============ -->
+  <Newsletter heading="Never miss a date" text="Get a note when Claudette schedules a new appearance, reading, or book club visit near you." />
+</Layout>

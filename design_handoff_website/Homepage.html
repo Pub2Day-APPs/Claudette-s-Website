@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Claudette Sabbag — Author</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Mulish:wght@300;400;500;600;700&family=Spectral:ital,wght@0,300..600;1,300..500&family=Lora:ital,wght@0,400..600;1,400..500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#faf6f2;
+    --bg-lav:#efe7ed;
+    --bg-card:#fffcfa;
+    --ink:#2f2832;
+    --soft:#867a86;
+    --line:#e6dce2;
+    --plum:#7d4f6b;
+    --plum-deep:#5d3a50;
+    --plum-soft:#d9c6d3;
+    --accent:var(--plum);
+    --accent-deep:var(--plum-deep);
+    --accent-soft:var(--plum-soft);
+    --band:var(--bg-lav);
+    --display:'Newsreader',Georgia,serif;
+    --body:'Mulish',system-ui,sans-serif;
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:var(--body);font-size:17px;line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.08;margin:0;letter-spacing:-.01em;}
+  p{margin:0 0 1em;}
+  a{color:inherit;text-decoration:none;}
+  img{display:block;max-width:100%;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px;}
+  .overline{
+    font-family:var(--body);font-size:12.5px;font-weight:600;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--accent);margin:0 0 16px;
+  }
+  .lead{font-family:var(--display);font-style:italic;font-weight:300;color:var(--plum-deep);}
+
+  /* buttons */
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;font-family:var(--body);
+    font-size:14.5px;font-weight:600;letter-spacing:.01em;cursor:pointer;
+    padding:13px 24px;border-radius:2px;border:1.5px solid var(--accent);
+    background:var(--accent);color:#fff;transition:.18s;
+  }
+  .btn:hover{background:var(--accent-deep);border-color:var(--accent-deep);}
+  .btn.ghost{background:transparent;color:var(--accent-deep);}
+  .btn.ghost:hover{background:var(--accent);color:#fff;}
+  .btn.sm{padding:9px 16px;font-size:13px;}
+  .retailers{display:flex;flex-wrap:wrap;gap:10px;}
+  .retailer{
+    font-family:var(--body);font-size:13px;font-weight:600;color:var(--ink);
+    border:1.5px solid var(--line);background:var(--bg-card);
+    padding:9px 16px;border-radius:2px;transition:.16s;
+  }
+  .retailer:hover{border-color:var(--accent);color:var(--accent-deep);}
+
+  /* ---------- nav ---------- */
+  header.nav{
+    position:sticky;top:0;z-index:40;
+    transition:.25s;border-bottom:1px solid transparent;
+  }
+  header.nav.scrolled{background:rgba(250,246,242,.92);backdrop-filter:blur(10px);border-bottom-color:var(--line);}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;padding:20px 32px;max-width:var(--maxw);margin:0 auto;}
+  .wordmark{font-family:var(--display);font-size:25px;letter-spacing:.01em;color:var(--ink);}
+  .wordmark span{display:block;font-family:var(--body);font-size:10.5px;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:var(--soft);margin-top:2px;}
+  nav.links{display:flex;align-items:center;gap:30px;}
+  nav.links a{font-size:14.5px;font-weight:500;color:var(--ink);transition:.15s;position:relative;}
+  nav.links a:not(.btn)::after{content:"";position:absolute;left:0;bottom:-5px;width:0;height:1.5px;background:var(--accent);transition:.22s;}
+  nav.links a:not(.btn):hover::after{width:100%;}
+
+  /* ---------- hero ---------- */
+  .hero{background:var(--band);overflow:hidden;}
+  .hero-grid{display:grid;grid-template-columns:0.92fr 1.08fr;align-items:stretch;gap:0;min-height:min(86vh,720px);}
+  .hero-photo{position:relative;overflow:hidden;}
+  .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:42% 32%;}
+  .hero-photo::after{content:"";position:absolute;inset:0;box-shadow:inset -40px 0 60px -30px rgba(95,58,80,.25);}
+  .hero-copy{display:flex;flex-direction:column;justify-content:center;padding:72px clamp(36px,5vw,84px);}
+  .hero-copy h1{font-size:clamp(40px,4.8vw,62px);font-weight:300;}
+  .hero-copy h1 em{font-style:italic;color:var(--plum-deep);}
+  .hero-copy .lead{font-size:clamp(19px,2vw,25px);margin:24px 0 18px;line-height:1.32;max-width:22ch;}
+  .hero-copy p.intro{color:#5a525c;max-width:46ch;margin-bottom:30px;}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;}
+
+  /* ---------- section frame ---------- */
+  section{padding:clamp(64px,8vw,108px) 0;}
+  .section-head{text-align:center;max-width:640px;margin:0 auto 52px;}
+  .section-head h2{font-size:clamp(32px,4vw,46px);}
+  .section-head.left{text-align:left;margin-left:0;}
+
+  /* deer-motif divider */
+  .swash{display:flex;align-items:center;justify-content:center;gap:16px;color:var(--accent-soft);margin:0 auto 16px;}
+  .swash::before,.swash::after{content:"";height:1px;width:54px;background:var(--accent-soft);}
+  .swash b{font-family:var(--display);font-style:italic;color:var(--accent);font-size:15px;letter-spacing:.04em;white-space:nowrap;}
+
+  /* ---------- featured book ---------- */
+  .feature{background:var(--band);}
+  .book{
+    display:grid;grid-template-columns:auto 1fr;gap:clamp(36px,5vw,72px);align-items:center;
+    background:var(--bg-card);border:1px solid var(--line);
+    padding:clamp(32px,4vw,56px);max-width:1000px;margin:0 auto;border-radius:3px;
+    box-shadow:0 30px 60px -40px rgba(95,58,80,.4);
+  }
+  .book .cover{width:clamp(220px,26vw,300px);border-radius:2px;box-shadow:0 26px 50px -18px rgba(47,40,50,.5);transform:rotate(-1.2deg);}
+  .book h3{font-size:clamp(34px,4.4vw,52px);font-weight:300;}
+  .book .meta{font-family:var(--display);font-style:italic;color:var(--soft);font-size:18px;margin:4px 0 22px;}
+  .book p.blurb{color:#544c56;margin-bottom:14px;}
+  .book .teaser{font-size:14.5px;color:var(--accent-deep);font-weight:600;margin:0 0 26px;display:flex;align-items:center;gap:9px;}
+  .book .teaser::before{content:"";width:22px;height:1.5px;background:var(--accent);}
+  .buy-row{display:flex;flex-direction:column;gap:16px;}
+  .buy-row .retailers{margin-top:2px;}
+  .formats{font-size:12.5px;color:var(--soft);letter-spacing:.02em;margin:2px 0 0;line-height:1.8;}
+
+  /* ---------- about ---------- */
+  .about{text-align:center;}
+  .about .body{max-width:620px;margin:0 auto;}
+  .about .body p{font-size:19px;color:#4f4753;}
+  .about .body p.first{font-family:var(--display);font-size:clamp(22px,2.6vw,30px);line-height:1.4;color:var(--ink);font-weight:300;margin-bottom:24px;}
+
+  /* ---------- writing home (Writers' CLC) ---------- */
+  .home{background:var(--band);}
+  .home-grid{display:grid;grid-template-columns:1.05fr 0.95fr;gap:clamp(32px,5vw,72px);align-items:center;max-width:1040px;margin:0 auto;}
+  .home-photo{position:relative;}
+  .home-photo img{width:100%;border-radius:3px;box-shadow:0 30px 60px -38px rgba(95,58,80,.5);}
+  .home-copy .overline{color:var(--accent);margin-bottom:18px;}
+  .home-copy h2{font-size:clamp(30px,3.6vw,42px);line-height:1.1;margin-bottom:22px;}
+  .home-copy p{font-size:18px;color:#4f4753;line-height:1.62;margin-bottom:18px;}
+  .home-copy p.lead-line{font-family:var(--display);font-weight:300;font-size:clamp(20px,2.3vw,26px);line-height:1.4;color:var(--ink);}
+  .home-meta{display:flex;flex-wrap:wrap;gap:8px 10px;margin:22px 0 28px;}
+  .home-meta span{font-family:var(--body);font-size:12.5px;font-weight:600;letter-spacing:.08em;color:var(--accent-deep);background:var(--bg-card);border:1px solid var(--line);border-radius:2px;padding:7px 13px;}
+
+  /* ---------- publisher (iDeer) ---------- */
+  .publisher .inner{max-width:720px;margin:0 auto;text-align:center;background:var(--bg-card);border:1px solid var(--line);border-radius:3px;padding:clamp(40px,5vw,60px);box-shadow:0 30px 60px -44px rgba(95,58,80,.36);}
+  .publisher .overline{color:var(--accent);margin-bottom:16px;}
+  .publisher h2{font-size:clamp(30px,3.6vw,42px);margin-bottom:8px;}
+  .publisher .tag{font-family:var(--display);font-style:italic;font-weight:300;font-size:clamp(18px,2vw,22px);color:var(--accent-deep);margin-bottom:22px;}
+  .publisher p{font-size:17px;color:#4f4753;line-height:1.62;max-width:560px;margin:0 auto 28px;}
+
+  /* ---------- family / video ---------- */
+  .family{background:var(--plum-deep);color:#f6eef3;}
+  .family .section-head h2{color:#fff;}
+  .family .section-head .overline{color:var(--plum-soft);}
+  .family .section-head p.sub{margin-top:14px;font-family:var(--display);font-style:italic;font-weight:300;font-size:clamp(18px,2vw,22px);color:#e7d8e3;line-height:1.5;}
+  .creator-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,28px);max-width:920px;margin:0 auto;}
+  a.creator{position:relative;display:block;border-radius:5px;overflow:hidden;aspect-ratio:4/3;box-shadow:0 30px 60px -38px rgba(0,0,0,.65);transition:.22s;}
+  a.creator:hover{transform:translateY(-4px);box-shadow:0 40px 70px -38px rgba(0,0,0,.75);}
+  .creator img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;}
+  .creator-veil{position:absolute;inset:0;background:linear-gradient(to top, rgba(22,12,18,.94) 4%, rgba(22,12,18,.55) 42%, rgba(22,12,18,.12) 100%);}
+  .creator-body{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:7px;padding:clamp(20px,3vw,28px);}
+  .creator .play{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center;margin-bottom:8px;transition:.2s;}
+  .creator .play svg{width:20px;height:20px;margin-left:3px;fill:#fff;}
+  a.creator:hover .play{background:var(--accent);border-color:var(--accent);transform:scale(1.08);}
+  .cr-name{font-family:var(--display);font-size:clamp(22px,2.4vw,27px);color:#fff;line-height:1.05;}
+  .cr-role{font-family:var(--body);font-size:13.5px;color:#e7d8e3;line-height:1.45;max-width:30ch;}
+  .creator-cta{display:inline-flex;align-items:center;gap:7px;margin-top:8px;font-family:var(--body);font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#fff;}
+  .creator-cta svg{width:13px;height:13px;fill:var(--accent);}
+  a.creator:hover .creator-cta{gap:11px;}
+
+  /* ---------- journal / moments gallery ---------- */
+  .gallery{column-count:3;column-gap:22px;}
+  .shot{break-inside:avoid;margin:0 0 22px;background:var(--bg-card);border:1px solid var(--line);border-radius:4px;overflow:hidden;transition:.2s;}
+  .shot:hover{box-shadow:0 22px 44px -34px rgba(95,58,80,.55);border-color:var(--accent-soft);transform:translateY(-3px);}
+  .shot img{width:100%;display:block;}
+  .shot figcaption{padding:14px 18px 16px;font-family:var(--display);font-style:italic;font-size:16px;line-height:1.4;color:#544c56;}
+  @media(max-width:880px){.gallery{column-count:2;}}
+  @media(max-width:520px){.gallery{column-count:1;}}
+
+  /* ---------- events ---------- */
+  .events{background:var(--band);}
+  .event-list{max-width:840px;margin:0 auto;display:flex;flex-direction:column;}
+  .event{
+    display:grid;grid-template-columns:96px 1fr auto;gap:28px;align-items:center;
+    padding:26px 8px;border-top:1px solid var(--line);
+  }
+  .event:last-child{border-bottom:1px solid var(--line);}
+  .event .when{text-align:center;border-right:1px solid var(--line);padding-right:24px;}
+  .event .when .mon{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);}
+  .event .when .day{font-family:var(--display);font-size:38px;line-height:1;color:var(--ink);}
+  .event .what h3{font-size:22px;font-weight:400;margin-bottom:3px;}
+  .event .what .loc{font-size:14.5px;color:var(--soft);}
+  /* single featured event */
+  .event-feature{display:grid;grid-template-columns:0.8fr 1fr;gap:clamp(28px,4vw,56px);align-items:center;max-width:940px;margin:0 auto;background:var(--bg-card);border:1px solid var(--line);border-radius:3px;padding:clamp(24px,3vw,40px);box-shadow:0 30px 60px -44px rgba(95,58,80,.4);}
+  .event-flyer img{width:100%;border-radius:2px;box-shadow:0 14px 30px -18px rgba(47,40,50,.45);}
+  .event-detail .when-lg{display:flex;align-items:baseline;gap:10px;color:var(--accent);margin-bottom:14px;}
+  .event-detail .when-lg .mon{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;}
+  .event-detail .when-lg .day{font-family:var(--display);font-size:46px;line-height:1;color:var(--ink);}
+  .event-detail .when-lg .yr{font-size:13px;font-weight:600;color:var(--soft);letter-spacing:.06em;}
+  .event-detail h3{font-size:clamp(26px,3vw,34px);font-weight:300;margin-bottom:8px;}
+  .event-detail .loc{font-size:15.5px;color:var(--soft);margin:0 0 4px;}
+  .event-detail .loc.tag{color:var(--accent-deep);font-weight:600;}
+  .event-detail .event-note{margin-top:16px;color:#544c56;font-size:15.5px;}
+
+  /* ---------- praise ---------- */
+  .praise{background:var(--plum-deep);color:#f6eef3;text-align:center;}
+  .praise .wrap{max-width:880px;}
+  .praise blockquote{margin:0;font-family:var(--display);font-style:italic;font-weight:300;font-size:clamp(26px,3.6vw,40px);line-height:1.32;}
+  .praise .by{margin-top:26px;font-family:var(--body);font-style:normal;font-size:14px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--plum-soft);}
+  .praise .by span{font-style:italic;text-transform:none;letter-spacing:.02em;}
+  .praise-second{max-width:680px;margin:48px auto 0;padding-top:36px;border-top:1px solid rgba(217,198,211,.28);}
+  .praise-second p{font-family:var(--display);font-style:italic;font-weight:300;font-size:clamp(17px,1.9vw,21px);line-height:1.5;color:#e7d8e3;margin:0;}
+  .praise-second .by{margin-top:18px;}
+
+  /* ---------- newsletter ---------- */
+  .news .inner{
+    background:var(--bg-card);border:1px solid var(--line);border-radius:3px;
+    max-width:760px;margin:0 auto;text-align:center;padding:clamp(40px,5vw,64px);
+  }
+  .news h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:14px;}
+  .news p{color:#5a525c;max-width:42ch;margin:0 auto 28px;}
+  .signup{display:flex;gap:10px;max-width:440px;margin:0 auto;}
+  .signup input{
+    flex:1;font-family:var(--body);font-size:15px;padding:13px 16px;
+    border:1.5px solid var(--line);border-radius:2px;background:var(--bg);color:var(--ink);
+  }
+  .signup input:focus{outline:none;border-color:var(--accent);}
+
+  /* ---------- footer ---------- */
+  footer.site{background:var(--ink);color:#d9cfd6;padding:64px 0 40px;}
+  .foot-grid{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;align-items:flex-start;}
+  footer .wordmark{color:#fff;}
+  footer .wordmark span{color:#9b8e98;}
+  .foot-nav{display:flex;gap:26px;flex-wrap:wrap;}
+  .foot-nav a{font-size:14px;color:#c5b9c2;transition:.15s;}
+  .foot-nav a:hover{color:#fff;}
+  .socials{display:flex;gap:10px;flex-wrap:wrap;}
+  .socials a{font-size:13px;font-weight:600;letter-spacing:.04em;color:#d9cfd6;border:1px solid #4a4150;border-radius:2px;padding:8px 14px;transition:.16s;}
+  .socials a:hover{border-color:var(--plum-soft);color:#fff;}
+  .foot-bottom{margin-top:48px;padding-top:24px;border-top:1px solid #423a48;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:#9b8e98;}
+
+  /* photo-side tweak */
+  body.photo-right .hero-grid{grid-template-columns:1.08fr 0.92fr;}
+  body.photo-right .hero-photo{order:2;}
+  body.photo-right .hero-photo::after{box-shadow:inset 40px 0 60px -30px rgba(95,58,80,.25);}
+
+  /* ---------- responsive ---------- */
+  @media(max-width:880px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-photo{height:46vh;min-height:320px;order:-1;}
+    .hero-photo img{object-position:42% 28%;}
+    body.photo-right .hero-photo{order:-1;}
+    .book{grid-template-columns:1fr;text-align:center;justify-items:center;}
+    .book .buy-row{align-items:center;}
+    .event-feature{grid-template-columns:1fr;max-width:440px;}
+    .event-flyer{order:-1;}
+    .home-grid{grid-template-columns:1fr;}
+    .home-photo{max-width:520px;margin:0 auto;}
+    .creator-grid{grid-template-columns:1fr;max-width:440px;}
+    .journal-grid{grid-template-columns:1fr;}
+    nav.links{gap:18px;}
+    nav.links a.navonly{display:none;}
+  }
+  @media(max-width:560px){
+    .event{grid-template-columns:72px 1fr;}
+    .event .details{display:none;}
+    nav.links a.btn{display:none;}
+  }
+</style>
+<link id="gfont-Lora" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@300;400;500;600;700&amp;display=swap">
+<link id="gfont-Karla" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karla:wght@300;400;500;600;700&amp;display=swap">
+</head>
+<template id="__bundler_thumbnail" data-bg-color="#5f3a50">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#5f3a50"/>
+    <text x="600" y="360" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="150" fill="#faf6f2">CS</text>
+    <text x="600" y="470" text-anchor="middle" font-family="Georgia, serif" font-size="40" letter-spacing="6" fill="#d9c6d3">CLAUDETTE SABBAG</text>
+  </svg>
+</template>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a href="#top" class="wordmark">Claudette Sabbag<span>Author</span></a>
+    <nav class="links">
+      <a href="#book" class="navonly">Books</a>
+      <a href="#about" class="navonly">About</a>
+      <a href="Moments.html" class="navonly">Moments</a>
+      <a href="Events.html" class="navonly">Events</a>
+      <a href="Contact.html" class="btn ghost sm">Newsletter</a>
+    </nav>
+  </div>
+</header>
+
+<a id="top"></a>
+<!-- ============ HERO ============ -->
+<section class="hero" style="padding:0;">
+  <div class="hero-grid wrap" style="max-width:none;padding:0;">
+    <div class="hero-photo">
+      <img src="assets/claudette-desk.jpg" alt="Claudette Sabbag at her writing desk" />
+    </div>
+    <div class="hero-copy">
+      <p class="overline">Hello, I'm</p>
+      <h1 style="font-family: Lora">Claudette <em>Sabbag</em></h1>
+      <p class="lead" style="color: rgb(65, 41, 56)">Stories about family, love, and the roads we choose to follow.</p>
+      <p class="intro" style="color: rgb(79, 68, 81)">I'm a retired teacher writing her next chapter. My debut novel, Deer in the Road, is a multi-generational family saga set on Cape Cod, that's been called "more than just a beach read." I'm hard at work on my second novel. Stay tuned for updates!</p>
+      <div class="hero-actions">
+        <a href="#book" class="btn">Read the book</a>
+        <a href="#about" class="btn ghost">About me</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURED BOOK ============ -->
+<section class="feature" id="book">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="swash"><b>My latest novel</b></div>
+    </div>
+    <div class="book">
+      <img class="cover" src="assets/cover-flat.jpg" alt="Deer in the Road — a novel by Claudette Sabbag" />
+      <div>
+        <h3>Deer in the Road</h3>
+        <p class="meta">A novel &middot; 2025</p>
+        <p class="blurb">A troubled young man hits a deer in the road, setting off a series of events that force him to make life-changing decisions that will reverberate into the future. Set on Cape Cod, this generational story is told through the interwoven perspectives of an elderly man and his adult granddaughter.</p>
+        <p class="teaser"></p>
+        <div class="buy-row">
+          <a href="https://www.amazon.com/Deer-Road-Claudette-Sabbag-ebook/dp/B0F2577V5Q/" target="_blank" rel="noopener" class="btn" style="align-self:flex-start;">Buy on Amazon</a>
+          <div class="retailers">
+            <a class="retailer" href="https://www.barnesandnoble.com/w/deer-in-the-road-claudette-sabbag/1147173963?ean=9798986281131" target="_blank" rel="noopener">Barnes &amp; Noble</a>
+            <a class="retailer" href="https://bookshop.org/p/books/deer-in-the-road-claudette-sabbag/144c8fe41309b178?ean=9798986281131" target="_blank" rel="noopener">Bookshop.org</a>
+            <a class="retailer" href="https://books.apple.com/us/book/deer-in-the-road/id6743636947" target="_blank" rel="noopener">Apple Books</a>
+            <a class="retailer" href="https://www.kobo.com/us/en/ebook/deer-in-the-road?sId=80ab1079-85dd-453b-856f-234ee85e6915" target="_blank" rel="noopener">Kobo</a>
+          </div>
+          <p class="formats">Available in hardcover, paperback &amp; ebook<br />ISBN 979-8-9862811-2-4 (hardcover)<br />ISBN 979-8-9862811-3-1 (paperback)<br />ISBN 979-8-9862811-4-8 (ebook)</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRAISE ============ -->
+<section class="praise">
+  <div class="wrap">
+    <blockquote>&ldquo;A thoughtful exploration of the unexpected paths we take and the choices that lead us there &mdash; a story that lingers long after the final page.&rdquo;</blockquote>
+    <div class="by">&mdash; Laura Hatosy, author of <span>Drawn from Memory</span></div>
+    <div class="praise-second">
+      <p>&ldquo;This sensitively crafted first novel is a pleasure to read. Sabbag has researched Wampanoag traditions with care, and these scenes are especially touching and beautifully handled. This is a graceful novel, and Claudette Sabbag's gentle story unrolls like silk off a reel.&rdquo;</p>
+      <div class="by">&mdash; Nancy Parsons, author of <span>The Ghost and The Forger</span> and <span>People From Away</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="swash"><b>About Claudette</b></div>
+    <div class="body">
+      <p class="first">I'm a retired teacher, working on my next chapter as a writer.</p>
+      <p>I published my first novel, <em>Deer in the Road</em>, in 2025, and I'm currently at work on my second. When I'm not writing, you'll find me reading, golfing, walking, beaching, or cooking &mdash; if no one's taking me out to dinner.</p>
+      <p>I live in Massachusetts, and have a condo in Maine, where I like to go and watch other people ski.</p>
+      <p style="margin-top:28px;"><a href="mailto:c.sabbag.author@gmail.com" class="btn ghost">Say hello</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WRITING HOME / WRITERS' CLC ============ -->
+<section class="home" id="writing-home">
+  <div class="wrap">
+    <div class="home-grid">
+      <div class="home-photo">
+        <img src="assets/clc-suite.jpg" alt="Inside the Writers' CLC in Reading, Massachusetts" />
+      </div>
+      <div class="home-copy">
+        <p class="overline">Where the work happens</p>
+        <h2>My writing home</h2>
+        <p class="lead-line">Much of <em>Deer in the Road</em> &mdash; and now book two &mdash; was written at the Writers' CLC in Reading, Massachusetts.</p>
+        <p>It's a private writing center built around a daily rhythm: quiet morning hours, a midday Writing Circle, and a community of writers all working on their own novels, memoirs, and poetry. As a regular member, it's where I show up to do the work, surrounded by people who value the craft the way I do.</p>
+        <div class="home-meta">
+          <span>Reading, MA</span>
+          <span>Daily writing practice</span>
+          <span>A community of writers</span>
+        </div>
+        <a href="https://www.writersclc.com/" target="_blank" rel="noopener" class="btn ghost">Visit the Writers&rsquo; CLC</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ JOURNAL / MOMENTS ============ -->
+<section id="journal">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="overline">Out &amp; About</p>
+      <h2>Moments from the road</h2>
+    </div>
+    <div class="gallery">
+      <figure class="shot tall">
+        <img src="assets/books-arrived.jpg" alt="Claudette holding the first paperback copies" />
+        <figcaption>The first box of Deer in the Road arrives.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/ptown-bookshop.jpg" alt="Claudette at the Provincetown Bookshop" />
+        <figcaption>At the Provincetown Bookshop &mdash; Cape Cod's oldest, since 1932.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/book-club.jpg" alt="A book club gathered around a table with the book" />
+        <figcaption>Talking <em>Deer in the Road</em> with a book club.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/author-table.jpg" alt="Claudette at an author signing table" />
+        <figcaption>Signing copies at an author event.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/writing-desk-winter.jpg" alt="Claudette's writing desk in winter" />
+        <figcaption>The view from my desk while writing book two.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/writing-crew.jpg" alt="A writing session with fellow members at the Writers' CLC" />
+        <figcaption>A writing session with the Write Club Brew Crew.</figcaption>
+      </figure>
+      <figure class="shot tall">
+        <img src="assets/news-clipping.jpg" alt="Newspaper headline: Deer crashes spike on roads" />
+        <figcaption>Newspaper clipping about real deer in the road.</figcaption>
+      </figure>
+      <figure class="shot tall">
+        <img src="assets/best-stories.jpg" alt="T-shirt reading: the best stories make the best flavors" />
+        <figcaption>&ldquo;The best stories make the best flavors.&rdquo; Couldn&rsquo;t agree more.</figcaption>
+      </figure>
+    </div>
+    <div style="text-align:center;margin-top:44px;">
+      <a href="Moments.html" class="btn ghost">View all moments</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAMILY / VIDEO ============ -->
+<section class="family" id="family">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="overline">Off the page</p>
+      <h2>A creative family</h2>
+      <p class="sub">Storytelling isn't the only art in the house &mdash; my two children make their own.</p>
+    </div>
+    <div class="creator-grid">
+      <a class="creator" href="https://www.youtube.com/watch?v=TvCDqrcn0_Q" target="_blank" rel="noopener" aria-label="Watch Nick Sabbag's song Waiting for Winter on YouTube">
+        <img src="assets/live-music.jpg" alt="Nick Sabbag playing guitar" />
+        <span class="creator-veil"></span>
+        <span class="creator-body">
+          <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></span>
+          <span class="cr-name">Nick Sabbag</span>
+          <span class="cr-role">My son &mdash; musician and songwriter. Hear his original, &ldquo;Waiting for Winter.&rdquo;</span>
+          <span class="creator-cta"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg> Watch on YouTube</span>
+        </span>
+      </a>
+      <a class="creator" href="https://www.youtube.com/@mariellesmoviereviews4179" target="_blank" rel="noopener" aria-label="Visit Marielle's Movie Reviews on YouTube">
+        <img src="assets/marielle.jpg" alt="Marielle Sabbag" />
+        <span class="creator-veil"></span>
+        <span class="creator-body">
+          <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></span>
+          <span class="cr-name">Marielle Sabbag</span>
+          <span class="cr-role">My daughter &mdash; movie and entertainment reviewer. Check out her YouTube channel, Marielle&rsquo;s Movie Reviews.</span>
+          <span class="creator-cta"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg> Visit the channel</span>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PUBLISHER (iDeer) ============ -->
+<section class="publisher" id="publisher">
+  <div class="wrap">
+    <div class="inner">
+      <p class="overline">Published by</p>
+      <h2>iDeer Publishing</h2>
+      <p class="tag">An independent, family-owned publishing house</p>
+      <p>Based in Massachusetts, iDeer Publishing champions unheard voices and avant-garde ideas across novels and beautifully illustrated children's books &mdash; and is the proud publisher of <em>Deer in the Road</em>.</p>
+      <a href="https://www.ideerpublishing.com/" target="_blank" rel="noopener" class="btn ghost">Visit iDeer Publishing</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EVENTS ============ -->
+<section class="events" id="events">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="overline">Come Say Hello</p>
+      <h2>Upcoming events</h2>
+    </div>
+    <div class="event-feature">
+      <div class="event-flyer">
+        <img src="assets/event-june8.jpg" alt="Novel Ideas Book Club at Woburn Public Library, June 8" />
+      </div>
+      <div class="event-detail">
+        <div class="when-lg"><span class="mon">June</span><span class="day">8</span><span class="yr">2026</span></div>
+        <h3>Novel Ideas Book Club</h3>
+        <p class="loc">Woburn Public Library &middot; 7:00pm</p>
+        <p class="loc tag">Hybrid &mdash; join in person or via Zoom</p>
+        <p class="event-note">The club is reading <em>Deer in the Road</em>. Come for the conversation.</p>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:44px;">
+      <a href="Events.html" class="btn ghost">See all events</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NEWSLETTER ============ -->
+<section class="news" id="news">
+  <div class="wrap">
+    <div class="inner">
+      <div class="swash"><b>Keep in touch</b></div>
+      <h2>Letters from the desk</h2>
+      <p>Occasional notes on the new book, reading recommendations, and where to find me. No noise — just a letter now and then.</p>
+      <form class="signup" onsubmit="return false;">
+        <input type="email" placeholder="your@email.com" aria-label="Email address" />
+        <button class="btn" type="submit">Subscribe</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <a href="#top" class="wordmark">Claudette Sabbag<span>Author</span></a>
+      <nav class="foot-nav">
+        <a href="#book">Books</a>
+        <a href="#about">About</a>
+        <a href="Moments.html">Moments</a>
+        <a href="Events.html">Events</a>
+        <a href="Contact.html">Newsletter</a>
+      </nav>
+      <div class="socials">
+        <a href="https://www.instagram.com/c.sabbag.author/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.facebook.com/profile.php?id=61573990744153" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.goodreads.com/author/show/55336139.Claudette_Sabbag" target="_blank" rel="noopener">Goodreads</a>
+        <a href="mailto:c.sabbag.author@gmail.com">Email</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; 2026 Claudette Sabbag. All rights reserved.</span>
+      <span>Author of <em>Deer in the Road</em></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // nav background on scroll
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 24);
+  onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
+</script>
+
+<!-- ============ TWEAKS ============ -->
+<div id="tweak-root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel">
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "palette": [
+    "#7d4f6b",
+    "#5d3a50",
+    "#d9c6d3",
+    "#efe7ed"
+  ],
+  "headingFont": "Newsreader",
+  "heroPhoto": "left"
+}/*EDITMODE-END*/;
+
+const PALETTES = [
+  ["#7d4f6b", "#5d3a50", "#d9c6d3", "#efe7ed"], // plum (from cover title)
+  ["#3f7c84", "#2c5a60", "#c2dadd", "#e6eeee"], // sea teal (from cover sky/water)
+  ["#a85a63", "#7e3f47", "#e3c9cd", "#f3e8e9"], // dusk rose
+  ["#6f7f5e", "#515f43", "#d2dac4", "#ebeee3"]  // sage
+];
+
+function App(){
+  const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
+  React.useEffect(() => {
+    const r = document.documentElement, p = t.palette || PALETTES[0];
+    r.style.setProperty('--plum', p[0]);
+    r.style.setProperty('--plum-deep', p[1]);
+    r.style.setProperty('--plum-soft', p[2]);
+    r.style.setProperty('--band', p[3]);
+    r.style.setProperty('--display', "'" + (t.headingFont || 'Newsreader') + "', Georgia, serif");
+    document.body.classList.toggle('photo-right', t.heroPhoto === 'right');
+  }, [t]);
+  return (
+    <TweaksPanel title="Tweaks">
+      <TweakSection label="Accent" />
+      <TweakColor label="Color" value={t.palette} options={PALETTES}
+                  onChange={(v) => setTweak('palette', v)} />
+      <TweakSection label="Type" />
+      <TweakSelect label="Headings" value={t.headingFont}
+                   options={['Newsreader', 'Spectral', 'Lora']}
+                   onChange={(v) => setTweak('headingFont', v)} />
+      <TweakSection label="Layout" />
+      <TweakRadio label="Author photo" value={t.heroPhoto}
+                  options={['left', 'right']}
+                  onChange={(v) => setTweak('heroPhoto', v)} />
+    </TweaksPanel>
+  );
+}
+ReactDOM.createRoot(document.getElementById('tweak-root')).render(<App />);
+</script>
+</body>
+</html>

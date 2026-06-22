@@ -1,0 +1,330 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import Newsletter from '../components/Newsletter.astro';
+import JsonLd from '../components/JsonLd.astro';
+
+// Photos (optimized at build time by astro:assets)
+import claudetteDesk from '../assets/images/claudette-desk.jpg';
+import coverFlat from '../assets/images/cover-flat.jpg';
+import clcSuite from '../assets/images/clc-suite.jpg';
+import brewCrew from '../assets/images/write-club-brew-crew.png';
+import booksArrived from '../assets/images/books-arrived.jpg';
+import ptownBookshop from '../assets/images/ptown-bookshop.jpg';
+import bookClub from '../assets/images/book-club.jpg';
+import authorTable from '../assets/images/author-table.jpg';
+import writingDeskWinter from '../assets/images/writing-desk-winter.jpg';
+import writingCrew from '../assets/images/writing-crew.jpg';
+import newsClipping from '../assets/images/news-clipping.jpg';
+import bestStories from '../assets/images/best-stories.jpg';
+import anotherDeer from '../assets/images/another-deer-in-the-road.jpg';
+import liveMusic from '../assets/images/live-music.jpg';
+import marielle from '../assets/images/marielle.jpg';
+
+const title = 'Claudette Sabbag — Author';
+const description =
+  'Claudette Sabbag is the author of Deer in the Road, a multi-generational family saga set on Cape Cod. A retired teacher writing her next chapter.';
+
+// Feature the soonest upcoming event on the homepage (auto-updates as events
+// are added or pass).
+const today = new Date();
+today.setHours(0, 0, 0, 0);
+const nextEvent = (await getCollection('events'))
+  .filter((e) => (e.data.status ? e.data.status !== 'past' : e.data.eventDate >= today))
+  .sort((a, b) => a.data.eventDate.valueOf() - b.data.eventDate.valueOf())[0];
+const monthLong = (d: Date) => d.toLocaleDateString('en-US', { month: 'long' });
+
+// Structured data: who Claudette is, the book, and the publisher.
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: 'Claudette Sabbag',
+    jobTitle: 'Author',
+    description:
+      'Novelist and retired teacher, author of Deer in the Road. Based in Massachusetts.',
+    url: 'https://claudettesabbag.com',
+    sameAs: [
+      'https://www.instagram.com/c.sabbag.author/',
+      'https://www.facebook.com/profile.php?id=61573990744153',
+      'https://www.goodreads.com/author/show/55336139.Claudette_Sabbag',
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Book',
+    name: 'Deer in the Road',
+    author: { '@type': 'Person', name: 'Claudette Sabbag' },
+    inLanguage: 'en',
+    datePublished: '2025',
+    publisher: { '@type': 'Organization', name: 'iDeer Publishing' },
+    isbn: '979-8-9862811-2-4',
+    workExample: [
+      { '@type': 'Book', bookFormat: 'https://schema.org/Hardcover', isbn: '979-8-9862811-2-4' },
+      { '@type': 'Book', bookFormat: 'https://schema.org/Paperback', isbn: '979-8-9862811-3-1' },
+      { '@type': 'Book', bookFormat: 'https://schema.org/EBook', isbn: '979-8-9862811-4-8' },
+    ],
+    offers: {
+      '@type': 'Offer',
+      availability: 'https://schema.org/InStock',
+      url: 'https://www.amazon.com/Deer-Road-Claudette-Sabbag-ebook/dp/B0F2577V5Q/',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'iDeer Publishing',
+    description:
+      'An independent, family-owned publishing house based in Massachusetts.',
+    url: 'https://www.ideerpublishing.com/',
+  },
+];
+---
+<Layout title={title} description={description}>
+  <JsonLd slot="head" schema={schema} />
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" style="padding:0;">
+    <div class="hero-grid wrap" style="max-width:none;padding:0;">
+      <div class="hero-photo">
+        <Image src={claudetteDesk} alt="Claudette Sabbag at her writing desk" loading="eager" />
+      </div>
+      <div class="hero-copy">
+        <p class="overline">Hello, I'm</p>
+        <h1 style="font-family:'Lora', Georgia, serif;">Claudette <em>Sabbag</em></h1>
+        <p class="lead" style="color:rgb(65,41,56);">I write stories about family, love, and the roads we choose to follow.</p>
+        <p class="intro" style="color:rgb(79,68,81);">I'm a retired teacher writing my next chapter. My debut novel, Deer in the Road, is a multi-generational family saga set on Cape Cod, that's been called "more than just a beach read." I'm hard at work on my second novel. Stay tuned for updates!</p>
+        <div class="hero-actions">
+          <a href="#book" class="btn">Read the book</a>
+          <a href="#about" class="btn ghost">About me</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURED BOOK ============ -->
+  <section class="feature" id="book">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="swash"><b>My latest novel</b></div>
+      </div>
+      <div class="book">
+        <Image class="cover" src={coverFlat} alt="Deer in the Road — a novel by Claudette Sabbag" loading="eager" />
+        <div>
+          <h3>Deer in the Road</h3>
+          <p class="meta">A novel &middot; 2025</p>
+          <p class="blurb">A troubled young man hits a deer in the road, setting off a series of events that force him to make life-changing decisions that will reverberate into the future. Set on Cape Cod, this generational story is told through the interwoven perspectives of an elderly man and his adult granddaughter.</p>
+          <div class="buy-row">
+            <a href="https://www.amazon.com/Deer-Road-Claudette-Sabbag-ebook/dp/B0F2577V5Q/" target="_blank" rel="noopener" class="btn" style="align-self:flex-start;">Buy on Amazon</a>
+            <div class="retailers">
+              <a class="retailer" href="https://www.barnesandnoble.com/w/deer-in-the-road-claudette-sabbag/1147173963?ean=9798986281131" target="_blank" rel="noopener">Barnes &amp; Noble</a>
+              <a class="retailer" href="https://bookshop.org/p/books/deer-in-the-road-claudette-sabbag/144c8fe41309b178?ean=9798986281131" target="_blank" rel="noopener">Bookshop.org</a>
+              <a class="retailer" href="https://books.apple.com/us/book/deer-in-the-road/id6743636947" target="_blank" rel="noopener">Apple Books</a>
+              <a class="retailer" href="https://www.kobo.com/us/en/ebook/deer-in-the-road?sId=80ab1079-85dd-453b-856f-234ee85e6915" target="_blank" rel="noopener">Kobo</a>
+            </div>
+            <p class="formats">Available in hardcover, paperback &amp; ebook<br />ISBN 979-8-9862811-2-4 (hardcover)<br />ISBN 979-8-9862811-3-1 (paperback)<br />ISBN 979-8-9862811-4-8 (ebook)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PUBLISHER (iDeer) ============ -->
+  <section class="publisher" id="publisher">
+    <div class="wrap">
+      <div class="inner">
+        <p class="overline">Published by</p>
+        <h2>iDeer Publishing</h2>
+        <p class="tag">An independent, family-owned publishing house</p>
+        <p>Based in Massachusetts, iDeer Publishing champions unheard voices and avant-garde ideas across novels and beautifully illustrated children's books &mdash; and is the proud publisher of <em>Deer in the Road</em>.</p>
+        <a href="https://www.ideerpublishing.com/" target="_blank" rel="noopener" class="btn ghost">Visit iDeer Publishing</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRAISE ============ -->
+  <section class="praise">
+    <div class="wrap">
+      <h2 style="font-size:clamp(28px,3.4vw,40px);color:#fff;margin-bottom:40px;">Praise for <em style="font-style:italic;">Deer in the Road</em></h2>
+      <blockquote>&ldquo;A thoughtful exploration of the unexpected paths we take and the choices that lead us there &mdash; a story that lingers long after the final page.&rdquo;</blockquote>
+      <div class="by">&mdash; Laura Hatosy, author of <span>Drawn from Memory</span></div>
+      <div class="praise-second">
+        <p>&ldquo;This sensitively crafted first novel is a pleasure to read. Sabbag has researched Wampanoag traditions with care, and these scenes are especially touching and beautifully handled. This is a graceful novel, and Claudette Sabbag's gentle story unrolls like silk off a reel.&rdquo;</p>
+        <div class="by">&mdash; Nancy Parsons, author of <span>The Ghost and The Forger</span> and <span>People From Away</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="about" id="about">
+    <div class="wrap">
+      <div class="swash"><b>About Claudette</b></div>
+      <div class="body">
+        <p class="first">I'm a retired teacher, working on my next chapter as a writer.</p>
+        <p>I published my first novel, <em>Deer in the Road</em>, in 2025, and I'm currently at work on my second. When I'm not writing, you'll find me reading, golfing, walking, beaching, or cooking &mdash; if no one's taking me out to dinner.</p>
+        <p>I live in Massachusetts, and have a condo in Maine, where I like to go and watch other people ski.</p>
+        <p style="margin-top:28px;"><a href="mailto:Claudette@ClaudetteSabbag.com" class="btn ghost">Say hello</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WRITING HOME / WRITERS' CLC ============ -->
+  <section class="home" id="writing-home">
+    <div class="wrap">
+      <div class="section-head left">
+        <h2>My writing places</h2>
+      </div>
+      <div class="home-grid">
+        <div class="home-photo">
+          <Image src={clcSuite} alt="Inside the Writers' CLC in Reading, Massachusetts" />
+        </div>
+        <div class="home-copy">
+          <h3 style="font-size:clamp(26px,3vw,34px);font-weight:300;margin-bottom:14px;">Writers&rsquo; CLC</h3>
+          <p class="lead-line">Much of <em>Deer in the Road</em> was written at the Writers&rsquo; CLC in Reading, Massachusetts.</p>
+          <p>The Writers&rsquo; CLC is a writing community that provides dedicated writing workspaces, writing circles, critique groups, workshops, and courses to support its members. It is a perfect spot for those who find it difficult to focus on writing in their own homes.</p>
+          <a href="https://www.writersclc.com/" target="_blank" rel="noopener" class="btn ghost">Visit the Writers&rsquo; CLC</a>
+        </div>
+      </div>
+      <div class="home-grid" style="margin-top:clamp(40px,5vw,64px);">
+        <div class="home-photo">
+          <Image src={brewCrew} alt="Write Club Brew Crew — a typewriter with a sign reading Write Club Brew Crew, beside a cup of coffee" />
+        </div>
+        <div class="home-copy">
+          <h3 style="font-size:clamp(26px,3vw,34px);font-weight:300;margin-bottom:14px;">Write Club Brew Crew</h3>
+          <p>I also write with the Write Club Brew Crew, a meetup group where writers meet to write and chat about writing.</p>
+          <a href="https://www.meetup.com/write-club-brew-crew/" target="_blank" rel="noopener" class="btn ghost">Find us on Meetup</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ JOURNAL / MOMENTS ============ -->
+  <section id="journal">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="overline">Out &amp; About</p>
+        <h2>Moments from the road</h2>
+      </div>
+      <div class="gallery">
+        <figure class="shot">
+          <Image src={anotherDeer} alt="A deer crossing a wooded dirt road, seen through a car windshield" />
+          <figcaption>Another deer in the road &mdash; they just won&rsquo;t leave me alone!</figcaption>
+        </figure>
+        <figure class="shot">
+          <Image src={bookClub} alt="The Dover, NH book club gathered around a table" />
+          <figcaption>Talking <em>Deer in the Road</em> with a book club.</figcaption>
+        </figure>
+        <figure class="shot">
+          <Image src={writingDeskWinter} alt="Claudette's writing desk in winter" />
+          <figcaption>The view from my desk while writing book two.</figcaption>
+        </figure>
+        <figure class="shot">
+          <Image src={writingCrew} alt="A writing session with the Write Club Brew Crew" />
+          <figcaption>A writing session with the Write Club Brew Crew.</figcaption>
+        </figure>
+        <figure class="shot">
+          <Image src={authorTable} alt="Claudette at an author table at a book fair" />
+          <figcaption>Selling my book at a local author book fair.</figcaption>
+        </figure>
+        <figure class="shot">
+          <Image src={newsClipping} alt="Newspaper headline: Deer crashes spike on roads" />
+          <figcaption>Newspaper clipping about real deer in the road.</figcaption>
+        </figure>
+        <figure class="shot">
+          <Image src={ptownBookshop} alt="Claudette at the Provincetown Bookshop" />
+          <figcaption>Last stop on my Cape Cod bookstore tour.</figcaption>
+        </figure>
+        <figure class="shot">
+          <Image src={booksArrived} alt="Claudette holding the first paperback copies" />
+          <figcaption>The first box of Deer in the Road arrives.</figcaption>
+        </figure>
+        <figure class="shot">
+          <Image src={bestStories} alt="T-shirt reading: the best stories make the best flavors" />
+          <figcaption>&ldquo;The best stories make the best flavors.&rdquo; Couldn&rsquo;t agree more.</figcaption>
+        </figure>
+      </div>
+      <div style="text-align:center;margin-top:44px;">
+        <a href="/moments" class="btn ghost">View all moments</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAMILY / VIDEO ============ -->
+  <section class="family" id="family">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="overline">Off the page</p>
+        <h2>A creative family</h2>
+        <p class="sub">Storytelling isn't the only art in the house &mdash; my two children make their own.</p>
+      </div>
+      <div class="creator-grid">
+        <a class="creator" href="https://www.youtube.com/watch?v=TvCDqrcn0_Q" target="_blank" rel="noopener" aria-label="Watch Nick Sabbag's song Waiting for Winter on YouTube">
+          <Image src={liveMusic} alt="Nick Sabbag playing guitar" />
+          <span class="creator-veil"></span>
+          <span class="creator-body">
+            <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></span>
+            <span class="cr-name">Nick Sabbag</span>
+            <span class="cr-role">My son &mdash; musician and songwriter. Hear his original, &ldquo;Waiting for Winter.&rdquo;</span>
+            <span class="creator-cta"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg> Watch on YouTube</span>
+          </span>
+        </a>
+        <a class="creator" href="https://www.youtube.com/@mariellesmoviereviews4179" target="_blank" rel="noopener" aria-label="Visit Marielle's Movie Reviews on YouTube">
+          <Image src={marielle} alt="Marielle Sabbag" />
+          <span class="creator-veil"></span>
+          <span class="creator-body">
+            <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></span>
+            <span class="cr-name">Marielle Sabbag</span>
+            <span class="cr-role">My daughter &mdash; movie and entertainment reviewer. Check out her YouTube channel, Marielle&rsquo;s Movie Reviews.</span>
+            <span class="creator-cta"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg> Visit the channel</span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EVENTS ============ -->
+  <section class="events" id="events">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="overline">Come Say Hello</p>
+        <h2>Upcoming events</h2>
+      </div>
+      {nextEvent ? (
+        <div class="event-feature">
+          <div class="event-flyer">
+            <a href={`/events/${nextEvent.id}`}>
+              <Image src={nextEvent.data.flyer} alt={nextEvent.data.flyerAlt} />
+            </a>
+          </div>
+          <div class="event-detail">
+            {nextEvent.data.dateLabel ? (
+              <div class="when-lg"><span class="mon">{nextEvent.data.dateLabel}</span></div>
+            ) : (
+              <div class="when-lg">
+                <span class="mon">{monthLong(nextEvent.data.eventDate)}</span>
+                <span class="day">{nextEvent.data.eventDate.getDate()}</span>
+                <span class="yr">{nextEvent.data.eventDate.getFullYear()}</span>
+              </div>
+            )}
+            <h3>{nextEvent.data.title}</h3>
+            <p class="loc">{nextEvent.data.location}{nextEvent.data.time ? ` · ${nextEvent.data.time}` : ''}</p>
+            {nextEvent.data.format && <p class="loc tag">{nextEvent.data.format}</p>}
+            <p class="event-note">{nextEvent.data.excerpt}</p>
+          </div>
+        </div>
+      ) : (
+        <div class="empty-state">
+          <p>No events on the calendar right now — but more are added as they're booked.</p>
+          <a href="/contact" class="btn">Join the newsletter</a>
+        </div>
+      )}
+      <div style="text-align:center;margin-top:44px;">
+        <a href="/events" class="btn ghost">See all events</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NEWSLETTER ============ -->
+  <Newsletter />
+</Layout>

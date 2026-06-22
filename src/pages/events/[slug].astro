@@ -1,0 +1,128 @@
+---
+import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import JsonLd from '../../components/JsonLd.astro';
+
+export async function getStaticPaths() {
+  const events = await getCollection('events');
+  return events.map((event) => ({ params: { slug: event.id }, props: { event } }));
+}
+
+const { event } = Astro.props;
+const { Content } = await render(event);
+
+const today = new Date();
+today.setHours(0, 0, 0, 0);
+const past = event.data.status ? event.data.status === 'past' : event.data.eventDate < today;
+
+const fullDate = event.data.eventDate.toLocaleDateString('en-US', {
+  month: 'long',
+  day: 'numeric',
+  year: 'numeric',
+});
+const monthLong = event.data.eventDate.toLocaleDateString('en-US', { month: 'long' });
+
+// Italicise the final word of the title, matching the comp's <em> accent.
+const words = event.data.title.split(' ');
+const head = words.slice(0, -1).join(' ');
+const tail = words.at(-1);
+
+const isHybrid = /hybrid/i.test(event.data.format ?? '');
+const amazon = 'https://www.amazon.com/Deer-Road-Claudette-Sabbag-ebook/dp/B0F2577V5Q/';
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Event',
+    name: event.data.title,
+    startDate: event.data.eventDate.toISOString(),
+    description: event.data.excerpt,
+    eventAttendanceMode: isHybrid
+      ? 'https://schema.org/MixedEventAttendanceMode'
+      : 'https://schema.org/OfflineEventAttendanceMode',
+    eventStatus: 'https://schema.org/EventScheduled',
+    location: { '@type': 'Place', name: event.data.location },
+    image: new URL(event.data.flyer.src, Astro.site).href,
+    performer: { '@type': 'Person', name: 'Claudette Sabbag' },
+    url: new URL(Astro.url.pathname, Astro.site).href,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Events', item: new URL('/events', Astro.site).href },
+      { '@type': 'ListItem', position: 2, name: event.data.title, item: new URL(Astro.url.pathname, Astro.site).href },
+    ],
+  },
+];
+---
+<Layout
+  title={`${event.data.title} — Events — Claudette Sabbag`}
+  description={event.data.excerpt}
+  image={event.data.flyer.src}
+  type="article"
+  solid
+  active="events"
+>
+  <JsonLd slot="head" schema={schema} />
+
+  <div class="wrap">
+    <article class="article">
+      <a href="/events" class="back">All events</a>
+
+      <header class="article-head">
+        <p class="a-date">{event.data.dateLabel ?? fullDate}{event.data.time ? ` · ${event.data.time}` : ''}</p>
+        <h1>{head} <em>{tail}</em></h1>
+        <p class="a-loc">{event.data.location}{event.data.format ? ` — ${event.data.format}` : ''}</p>
+      </header>
+
+      <figure class="article-hero">
+        <Image src={event.data.flyer} alt={event.data.flyerAlt} loading="eager" />
+      </figure>
+
+      <div class="article-body">
+        <Content />
+      </div>
+
+      <div class="event-feature" style="margin-top:40px;grid-template-columns:1fr;max-width:none;">
+        <div class="event-detail">
+          {event.data.dateLabel ? (
+            <div class="when-lg"><span class="mon">{event.data.dateLabel}</span></div>
+          ) : (
+            <div class="when-lg">
+              <span class="mon">{monthLong}</span>
+              <span class="day">{event.data.eventDate.getDate()}</span>
+              <span class="yr">{event.data.eventDate.getFullYear()}</span>
+            </div>
+          )}
+          <h3 style="margin-bottom:12px;">The details</h3>
+          <p class="loc"><strong>Where</strong> · {event.data.location}</p>
+          {event.data.time && <p class="loc"><strong>When</strong> · {event.data.time}</p>}
+          {event.data.format && <p class="loc tag">{event.data.format}</p>}
+
+          {past ? (
+            <p class="event-note" style="margin-top:20px;">This event has passed. <a href="/events" style="color:var(--accent-deep);border-bottom:1px solid var(--accent-soft);">See upcoming events →</a></p>
+          ) : (
+            <div class="ev-actions">
+              <a href={event.data.rsvpUrl ?? '/contact'} class="btn" {...(event.data.rsvpUrl ? { target: '_blank', rel: 'noopener' } : {})}>Reserve a spot</a>
+              <a href={amazon} target="_blank" rel="noopener" class="btn ghost">Get the book first</a>
+            </div>
+          )}
+        </div>
+      </div>
+
+      <div class="article-foot">
+        <div class="share-row">
+          <span>Share</span>
+          <a href="https://www.facebook.com/profile.php?id=61573990744153" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://www.instagram.com/c.sabbag.author/" target="_blank" rel="noopener">Instagram</a>
+          <a href={`mailto:?subject=${encodeURIComponent(event.data.title + ' with Claudette Sabbag')}`} rel="noopener">Email</a>
+        </div>
+        <div class="prevnext">
+          <a href="/events" class="btn sm">All events</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</Layout>

@@ -1,0 +1,63 @@
+---
+// Shared <head>: title, meta description, canonical, Open Graph + Twitter
+// cards, favicon, and self-hosted fonts. Used on every page via Layout.
+
+// Self-host the fonts (privacy + performance — no Google Fonts request).
+import '@fontsource/newsreader/300.css';
+import '@fontsource/newsreader/400.css';
+import '@fontsource/newsreader/500.css';
+import '@fontsource/newsreader/600.css';
+import '@fontsource/newsreader/300-italic.css';
+import '@fontsource/newsreader/400-italic.css';
+import '@fontsource/mulish/300.css';
+import '@fontsource/mulish/400.css';
+import '@fontsource/mulish/500.css';
+import '@fontsource/mulish/600.css';
+import '@fontsource/mulish/700.css';
+import '@fontsource/lora/400.css';
+import '@fontsource/lora/500.css';
+import '@fontsource/lora/600.css';
+import '@fontsource/lora/400-italic.css';
+
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Open Graph image — absolute path from site root, e.g. "/og-default.jpg" */
+  image?: string;
+  /** "website" (default) or "article" for Moments/Events posts */
+  type?: 'website' | 'article';
+}
+
+const { title, description, image = '/og-default.jpg', type = 'website' } = Astro.props;
+
+// Canonical + absolute OG URLs are derived from `site` in astro.config.mjs.
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(image, Astro.site).href;
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<meta name="generator" content={Astro.generator} />
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+
+<!-- Open Graph -->
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content="Claudette Sabbag" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogImage} />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+
+<link rel="sitemap" href="/sitemap-index.xml" />

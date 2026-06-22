@@ -1,0 +1,31 @@
+---
+// Base layout shared by every page: <head> (SEO/fonts), sticky nav, page
+// content, footer. Pages can inject extra <head> tags (e.g. JSON-LD) via
+// the named "head" slot.
+import BaseHead from '../components/BaseHead.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  type?: 'website' | 'article';
+  /** sub-pages use a solid nav; homepage starts transparent */
+  solid?: boolean;
+  active?: 'books' | 'about' | 'moments' | 'events' | 'newsletter';
+}
+const { title, description, image, type, solid, active } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <BaseHead title={title} description={description} image={image} type={type} />
+    <slot name="head" />
+  </head>
+  <body>
+    <Nav solid={solid} active={active} />
+    <slot />
+    <Footer />
+  </body>
+</html>

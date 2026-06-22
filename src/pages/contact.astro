@@ -1,0 +1,77 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Newsletter from '../components/Newsletter.astro';
+
+const title = 'Contact & Newsletter — Claudette Sabbag';
+const description =
+  'Get in touch with author Claudette Sabbag — book club visits, event invitations, press, or just to say hello. Sign up for occasional letters from the desk.';
+---
+<Layout title={title} description={description} solid active="newsletter">
+  <!-- ============ MASTHEAD ============ -->
+  <section class="masthead">
+    <div class="wrap">
+      <p class="overline">Say hello</p>
+      <h1>Get in <em>touch</em></h1>
+      <p class="intro">Inviting Claudette to your book club or event, a press inquiry, or just a note about the book — it all lands in the same friendly inbox.</p>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT GRID ============ -->
+  <section style="padding-top:clamp(40px,5vw,64px);">
+    <div class="wrap">
+      <div class="contact-grid">
+
+        <!-- form (wired to Netlify Forms, with honeypot) -->
+        <form
+          class="contact-form"
+          name="contact"
+          method="POST"
+          data-netlify="true"
+          netlify-honeypot="bot-field"
+        >
+          <input type="hidden" name="form-name" value="contact" />
+          <p class="hp-field" aria-hidden="true">
+            <label>Don’t fill this out: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+          </p>
+          <h2>Send a note</h2>
+          <p class="note">I read every message myself and try to reply within a few days.</p>
+          <div class="field">
+            <label for="cf-name">Your name</label>
+            <input id="cf-name" name="name" type="text" placeholder="Jane Reader" required />
+          </div>
+          <div class="field">
+            <label for="cf-email">Email</label>
+            <input id="cf-email" name="email" type="email" placeholder="your@email.com" required />
+          </div>
+          <div class="field">
+            <label for="cf-subject">What's this about?</label>
+            <input id="cf-subject" name="subject" type="text" placeholder="Book club visit, event, press, or hello" />
+          </div>
+          <div class="field">
+            <label for="cf-message">Message</label>
+            <textarea id="cf-message" name="message" rows="5" placeholder="Tell me a little about it…" required></textarea>
+          </div>
+          <button class="btn" type="submit" style="width:100%;justify-content:center;">Send message</button>
+        </form>
+
+        <!-- aside -->
+        <div class="contact-aside">
+          <p class="overline">Other ways</p>
+          <h2>Find me elsewhere</h2>
+          <p>Whether you're hosting a book club, planning a library event, or you've just finished <em>Deer in the Road</em> and want to talk about it — I'd love to hear from you.</p>
+
+          <ul class="contact-lines">
+            <li><span class="k">Email</span><span class="v"><a href="mailto:Claudette@ClaudetteSabbag.com">Claudette@ClaudetteSabbag.com</a></span></li>
+            <li><span class="k">Instagram</span><span class="v"><a href="https://www.instagram.com/c.sabbag.author/" target="_blank" rel="noopener">@c.sabbag.author</a></span></li>
+            <li><span class="k">Facebook</span><span class="v"><a href="https://www.facebook.com/profile.php?id=61573990744153" target="_blank" rel="noopener">Claudette Sabbag, Author</a></span></li>
+            <li><span class="k">Goodreads</span><span class="v"><a href="https://www.goodreads.com/author/show/55336139.Claudette_Sabbag" target="_blank" rel="noopener">Claudette Sabbag</a></span></li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NEWSLETTER ============ -->
+  <Newsletter band />
+</Layout>

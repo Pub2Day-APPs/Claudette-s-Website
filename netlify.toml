@@ -1,0 +1,18 @@
+# Netlify build + hosting configuration.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Security headers applied to every response. Netlify also provides automatic
+# HTTPS + CDN. The CSP allows self-hosted assets, inline styles (used by the
+# design), and the JSON-LD inline scripts; tighten further once GA4 is wired.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Content-Security-Policy = "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
