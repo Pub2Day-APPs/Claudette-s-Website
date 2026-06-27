@@ -40,7 +40,7 @@ const links = [
       {links.map((l) => (
         <a href={l.href} class:list={['navonly', { active: active === l.key }]}>{l.label}</a>
       ))}
-      <a href="/contact" class:list={['btn', 'ghost', 'sm', { active: active === 'newsletter' }]}>Newsletter</a>
+      <a href="/contact" class:list={['btn', 'ghost', 'sm', { active: active === 'newsletter' }]}>Contact</a>
     </nav>
   </div>
 
@@ -49,7 +49,7 @@ const links = [
       {links.map((l) => (
         <a href={l.href} class:list={{ active: active === l.key }}>{l.label}</a>
       ))}
-      <a href="/contact" class:list={{ active: active === 'newsletter' }}>Newsletter</a>
+      <a href="/contact" class:list={{ active: active === 'newsletter' }}>Contact</a>
     </nav>
   </div>
 </header>

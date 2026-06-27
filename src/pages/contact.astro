@@ -61,7 +61,7 @@ const description =
           <p>Whether you're hosting a book club, planning a library event, or you've just finished <em>Deer in the Road</em> and want to talk about it — I'd love to hear from you.</p>
 
           <ul class="contact-lines">
-            <li><span class="k">Email</span><span class="v"><a href="mailto:Claudette@ClaudetteSabbag.com">Claudette@ClaudetteSabbag.com</a></span></li>
+            <li><span class="k">Email</span><span class="v"><a href="mailto:Claudette@ClaudetteSabbag.com" id="copy-email" data-email="Claudette@ClaudetteSabbag.com">Claudette@ClaudetteSabbag.com</a></span></li>
             <li><span class="k">Instagram</span><span class="v"><a href="https://www.instagram.com/c.sabbag.author/" target="_blank" rel="noopener">@c.sabbag.author</a></span></li>
             <li><span class="k">Facebook</span><span class="v"><a href="https://www.facebook.com/profile.php?id=61573990744153" target="_blank" rel="noopener">Claudette Sabbag, Author</a></span></li>
             <li><span class="k">Goodreads</span><span class="v"><a href="https://www.goodreads.com/author/show/55336139.Claudette_Sabbag" target="_blank" rel="noopener">Claudette Sabbag</a></span></li>
@@ -75,3 +75,23 @@ const description =
   <!-- ============ NEWSLETTER ============ -->
   <Newsletter band />
 </Layout>
+
+<script>
+  // Make the email address copy to the clipboard on click. The mailto link
+  // still fires for visitors who have a mail app set as their handler; for
+  // everyone else, clicking copies the address and shows quick feedback.
+  const link = document.getElementById('copy-email');
+  link?.addEventListener('click', async (e) => {
+    const email = (e.currentTarget as HTMLAnchorElement).dataset.email;
+    if (!email || !navigator.clipboard) return; // let the plain mailto handle it
+    try {
+      await navigator.clipboard.writeText(email);
+      const el = e.currentTarget as HTMLAnchorElement;
+      const original = el.textContent;
+      el.textContent = 'Copied to clipboard ✓';
+      setTimeout(() => { el.textContent = original; }, 1600);
+    } catch {
+      /* clipboard blocked — the mailto link still works as a fallback */
+    }
+  });
+</script>
