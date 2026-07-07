@@ -67,62 +67,71 @@ const schema = [
 >
   <JsonLd slot="head" schema={schema} />
 
-  <div class="wrap">
-    <article class="article">
-      <a href="/events" class="back">All events</a>
+  {!past ? (
+    <div class="wrap">
+      <article class="article">
+        <a href="/events" class="back">All events</a>
 
-      <header class="article-head">
-        <p class="a-date">{event.data.dateLabel ?? fullDate}{event.data.time ? ` · ${event.data.time}` : ''}</p>
-        <h1>{head} <em>{tail}</em></h1>
-        <p class="a-loc">{event.data.location}{event.data.format ? ` — ${event.data.format}` : ''}</p>
-      </header>
+        <header class="article-head">
+          <h1>{head} <em>{tail}</em></h1>
+        </header>
 
-      <figure class="article-hero">
-        <Image src={event.data.flyer} alt={event.data.flyerAlt} loading="eager" />
-      </figure>
+        <div class="article-body">
+          <p>This event is shaping up for the fall. Full dates and details to come. <a href="/contact" style="color:var(--accent-deep);border-bottom:1px solid var(--accent-soft);">Subscribe to the newsletter</a> to be the first to know.</p>
+        </div>
+      </article>
+    </div>
+  ) : (
+    <div class="wrap">
+      <article class="article">
+        <a href="/events" class="back">All events</a>
 
-      <div class="article-body">
-        <Content />
-      </div>
+        <header class="article-head">
+          <p class="a-date">{event.data.dateLabel ?? fullDate}{event.data.time ? ` · ${event.data.time}` : ''}</p>
+          <h1>{head} <em>{tail}</em></h1>
+          <p class="a-loc">{event.data.location}{event.data.format ? ` — ${event.data.format}` : ''}</p>
+        </header>
 
-      <div class="event-feature" style="margin-top:40px;grid-template-columns:1fr;max-width:none;">
-        <div class="event-detail">
-          {event.data.dateLabel ? (
-            <div class="when-lg"><span class="mon">{event.data.dateLabel}</span></div>
-          ) : (
-            <div class="when-lg">
-              <span class="mon">{monthLong}</span>
-              <span class="day">{event.data.eventDate.getDate()}</span>
-              <span class="yr">{event.data.eventDate.getFullYear()}</span>
-            </div>
-          )}
-          <h3 style="margin-bottom:12px;">The details</h3>
-          <p class="loc"><strong>Where</strong> · {event.data.location}</p>
-          {event.data.time && <p class="loc"><strong>When</strong> · {event.data.time}</p>}
-          {event.data.format && <p class="loc tag">{event.data.format}</p>}
+        <figure class="article-hero">
+          <Image src={event.data.flyer} alt={event.data.flyerAlt} loading="eager" />
+        </figure>
 
-          {past ? (
+        <div class="article-body">
+          <Content />
+        </div>
+
+        <div class="event-feature" style="margin-top:40px;grid-template-columns:1fr;max-width:none;">
+          <div class="event-detail">
+            {event.data.dateLabel ? (
+              <div class="when-lg"><span class="mon">{event.data.dateLabel}</span></div>
+            ) : (
+              <div class="when-lg">
+                <span class="mon">{monthLong}</span>
+                <span class="day">{event.data.eventDate.getDate()}</span>
+                <span class="yr">{event.data.eventDate.getFullYear()}</span>
+              </div>
+            )}
+            <h3 style="margin-bottom:12px;">The details</h3>
+            <p class="loc"><strong>Where</strong> · {event.data.location}</p>
+            {event.data.time && <p class="loc"><strong>When</strong> · {event.data.time}</p>}
+            {event.data.format && <p class="loc tag">{event.data.format}</p>}
+
             <p class="event-note" style="margin-top:20px;">This event has passed. <a href="/events" style="color:var(--accent-deep);border-bottom:1px solid var(--accent-soft);">See upcoming events →</a></p>
-          ) : (
-            <div class="ev-actions">
-              <a href={event.data.rsvpUrl ?? '/contact'} class="btn" {...(event.data.rsvpUrl ? { target: '_blank', rel: 'noopener' } : {})}>Reserve a spot</a>
-              <a href={amazon} target="_blank" rel="noopener" class="btn ghost">Get the book first</a>
-            </div>
-          )}
+          </div>
         </div>
-      </div>
 
-      <div class="article-foot">
-        <div class="share-row">
-          <span>Share</span>
-          <a href="https://www.facebook.com/profile.php?id=61573990744153" target="_blank" rel="noopener">Facebook</a>
-          <a href="https://www.instagram.com/c.sabbag.author/" target="_blank" rel="noopener">Instagram</a>
-          <a href={`mailto:?subject=${encodeURIComponent(event.data.title + ' with Claudette Sabbag')}`} rel="noopener">Email</a>
+        <div class="article-foot">
+          <div class="share-row">
+            <span>Share</span>
+            <a href="https://www.facebook.com/profile.php?id=61573990744153" target="_blank" rel="noopener">Facebook</a>
+            <a href="https://www.instagram.com/c.sabbag.author/" target="_blank" rel="noopener">Instagram</a>
+            <a href={`mailto:?subject=${encodeURIComponent(event.data.title + ' with Claudette Sabbag')}`} rel="noopener">Email</a>
+          </div>
+          <div class="prevnext">
+            <a href="/events" class="btn sm">All events</a>
+          </div>
         </div>
-        <div class="prevnext">
-          <a href="/events" class="btn sm">All events</a>
-        </div>
-      </div>
-    </article>
-  </div>
+      </article>
+    </div>
+  )}
 </Layout>
