@@ -34,6 +34,18 @@ const {
         <input type="email" name="email" placeholder="your@email.com" aria-label="Email address" required />
         <button class="btn" type="submit">Subscribe</button>
       </form>
+      <p class="news-promo"><span aria-hidden="true">🎁</span> First 20 subscribers receive a <strong>FREE signed copy</strong> of <em>Deer in the Road</em>!</p>
     </div>
   </div>
 </section>
+
+<style>
+  .news-promo {
+    margin-top: 16px;
+    font-weight: 600;
+    color: var(--accent-deep);
+    text-wrap: balance;
+  }
+  .news-promo span { margin-right: .3em; }
+  .news-promo em { font-style: italic; }
+</style>
