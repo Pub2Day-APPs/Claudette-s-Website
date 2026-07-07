@@ -99,9 +99,32 @@ const schema = [
           <a href="#book" class="btn">Read the book</a>
           <a href="#about" class="btn ghost">About me</a>
         </div>
+        <a class="hero-promo" href="#news"><span aria-hidden="true">🎁</span> First 20 subscribers receive a <strong>FREE signed copy</strong> of <em>Deer in the Road</em>!</a>
       </div>
     </div>
   </section>
+
+  <style>
+    .hero-promo {
+      display: inline-flex;
+      align-items: center;
+      gap: .45em;
+      margin-top: 22px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-deep);
+      font-weight: 600;
+      font-size: .95rem;
+      line-height: 1.3;
+      text-decoration: none;
+      border: 1px solid var(--accent);
+      text-wrap: balance;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .hero-promo em { font-style: italic; }
+    .hero-promo:hover { transform: translateY(-1px); box-shadow: 0 5px 16px rgba(0,0,0,.09); }
+  </style>
 
   <!-- ============ FEATURED BOOK ============ -->
   <section class="feature" id="book">
