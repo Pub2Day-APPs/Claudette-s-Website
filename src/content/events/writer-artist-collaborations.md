@@ -2,6 +2,8 @@
 title: Writer / Artist Collaborations
 eventDate: 2026-10-15
 dateLabel: Fall 2026
+# Keep listed as upcoming until a firm date is set (overrides the date check).
+status: upcoming
 location: Writers' CLC, Reading, MA
 format: LIVE — in person
 flyer: ../../assets/images/clc-suite.jpg
