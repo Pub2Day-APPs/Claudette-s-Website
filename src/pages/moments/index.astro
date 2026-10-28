@@ -12,6 +12,9 @@ const [featured, ...rest] = moments;
 
 const monthYear = (d: Date) =>
   d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+const dateText = (m: (typeof moments)[number]) => m.data.dateLabel ?? monthYear(m.data.date);
+const imgStyle = (m: (typeof moments)[number]) =>
+  m.data.imagePosition ? `object-position:${m.data.imagePosition};` : undefined;
 
 const title = 'Moments — Claudette Sabbag';
 const description =
@@ -34,10 +37,10 @@ const description =
       {featured && (
         <article class="moment-feature">
           <div class="m-photo">
-            <Image src={featured.data.image} alt={featured.data.imageAlt} />
+            <Image src={featured.data.image} alt={featured.data.imageAlt} style={imgStyle(featured)} />
           </div>
           <div class="m-copy pad">
-            <p class="m-date">{monthYear(featured.data.date)}</p>
+            <p class="m-date">{dateText(featured)}</p>
             <h2>{featured.data.title}</h2>
             <p>{featured.data.excerpt}</p>
           </div>
@@ -48,10 +51,10 @@ const description =
         {rest.map((m) => (
           <article class="m-card">
             <div class="m-img">
-              <Image src={m.data.image} alt={m.data.imageAlt} />
+              <Image src={m.data.image} alt={m.data.imageAlt} style={imgStyle(m)} />
             </div>
             <div class="m-body">
-              <p class="m-date">{monthYear(m.data.date)}</p>
+              <p class="m-date">{dateText(m)}</p>
               <h3>{m.data.title}</h3>
               <p>{m.data.excerpt}</p>
             </div>

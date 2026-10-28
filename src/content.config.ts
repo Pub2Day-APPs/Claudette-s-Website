@@ -8,7 +8,13 @@ const moments = defineCollection({
     z.object({
       title: z.string(),
       date: z.coerce.date(),
+      // Optional label shown instead of the month/year, e.g. "In Memoriam".
+      // `date` still drives the ordering.
+      dateLabel: z.string().optional(),
       image: image(),
+      // Optional crop focus for the card photo (CSS object-position), e.g.
+      // "50% 25%" keeps faces in frame on tall portrait shots.
+      imagePosition: z.string().optional(),
       imageAlt: z.string(),
       // Optional caption shown under the article hero photo (falls back to imageAlt).
       caption: z.string().optional(),
