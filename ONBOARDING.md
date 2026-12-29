@@ -20,8 +20,10 @@ minutes.
 4. **Ask Claude to download your website.** Copy and paste this:
 
    > Please download my website from
-   > https://github.com/Pub2Day-APPs/Claudette-s-Website into my Documents
-   > folder, install what it needs, and open it.
+   > https://github.com/Pub2Day-APPs/Claudette-s-Website into a folder
+   > called Projects in my user folder (not Documents, OneDrive, or Google
+   > Drive — synced folders cause problems), install what it needs, and
+   > open it.
 
    A GitHub sign-in window may pop up — choose **Continue with Google** and
    sign in. You only do this once.
